@@ -315,7 +315,7 @@ class ElementCard extends Card {
       if (data[prop] === undefined) return;
       if (metadata[prop].key.type === 'range') {
         elem.style.setProperty('--' + prop, colourScales[prop](data[prop]).css());
-        alert("this is a debug statement")
+        console.log("this is a debug statement")
       } else {
         elem.classList.add(`z${prop}-${classnameify(data[prop])}`);
       }
