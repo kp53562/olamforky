@@ -10,6 +10,7 @@
 // title    - the page title
 // reveal   - show all hidden cards
 const params = new URL(window.location).searchParams;
+let lastClickedThingery = "";
 
 if (params.get('title')) {
   document.title = decodeURIComponent(params.get('title'));
@@ -1002,8 +1003,12 @@ function init([elements, metadata, , multiplayer]) {
     showBar.classList.add('hidden');
   }
   showBar.addEventListener('click', e => {
-    if (e.target.dataset.prop) {
+    if (e.target.dataset.prop) { // SHOW BUTTON CLICK FUNCTION HERE
       cardsWrapper.className = 'show-' + e.target.dataset.prop;
+      if (lastClickedThingery == "-melting" || lastClickedThingery == "-ie" || lastClickedThingery == "-mass"){
+          cardsWrapper.className += lastClickedThingery;
+      }
+      lastClickedThingery = '-'+e.target.dataset.prop
     }
   });
 
