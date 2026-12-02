@@ -1008,9 +1008,6 @@ function init([elements, metadata, , multiplayer]) {
       if (lastClickedThingery == "-melting" || lastClickedThingery == "-ie" || lastClickedThingery == "-mass"){
           cardsWrapper.className += lastClickedThingery;
       }
-      alert(cardsWrapper.className)
-      alert(lastClickedThingery)
-      alert(e.target.dataset.prop)
       lastClickedThingery = '-'+e.target.dataset.prop
     }
   });
