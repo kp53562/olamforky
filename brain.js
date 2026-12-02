@@ -316,7 +316,7 @@ class ElementCard extends Card {
       if (data[prop] === undefined) return;
       if (metadata[prop].key.type === 'range') {
         elem.style.setProperty('--' + prop, colourScales[prop](data[prop]).css());
-        console.log("this is a debug statement") // COLORS HERE PROBABLY (i blame the lack of comments)
+        //console.log("this is a debug statement") // COLORS HERE PROBABLY (i blame the lack of comments)
       } else {
         elem.classList.add(`z${prop}-${classnameify(data[prop])}`);
       }
@@ -605,6 +605,15 @@ function init([elements, metadata, , multiplayer]) {
       });
     }
     css += `.show-${prop} .z${prop} {
+      display: block;
+    }`;
+    css += `.show-${prop}-mass .z${prop} {
+      display: block;
+    }`;
+    css += `.show-${prop}-melting .z${prop} {
+      display: block;
+    }`;
+    css += `.show-${prop}-ie .z${prop} {
       display: block;
     }`;
   });
