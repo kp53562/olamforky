@@ -577,9 +577,18 @@ function init([elements, metadata, , multiplayer]) {
     const colourKey = metadata[prop].key;
     if (colourKey.type === 'range') {
       colourScales[prop] = chroma.scale(colourKey.colours).domain(colourKey.domain);
-      alert(prop)
+      //if i wasn't lazy i would do it the smart way... but too bad!
       css += `.show-${prop} .card {
-        background-image: linear-gradient(var(--${prop}), #feb47b);
+        background-color: var(--${prop});
+      }`;
+      css += `.show-${prop}-mass .card {
+        background-image: linear-gradient(45deg, var(--${prop}) 50%, var(--mass) 50%);
+      }`;
+      css += `.show-${prop}-melting .card {
+        background-image: linear-gradient(45deg, var(--${prop}) 50%, var(--melting) 50%);
+      }`;
+      css += `.show-${prop}-ie .card {
+        background-image: linear-gradient(45deg, var(--${prop}) 50%, var(--ie) 50%);
       }`;
       if (colourKey.default) {
         defaultCSS += `--${prop}:${colourKey.default};`;
