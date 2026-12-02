@@ -154,7 +154,7 @@ class Card {
     this.setPos(x * GRID_SIZE, y * GRID_SIZE);
     const posStr = x + '.' + y;
     if (this.parent.positions[posStr]) {
-      this.elem.classList.add('stacked');
+      //this.elem.classList.add('stacked');
     } else {
       this.parent.positions[posStr] = 0;
       this.elem.classList.remove('stacked');
@@ -315,7 +315,7 @@ class ElementCard extends Card {
       if (data[prop] === undefined) return;
       if (metadata[prop].key.type === 'range') {
         elem.style.setProperty('--' + prop, colourScales[prop](data[prop]).css());
-        console.log("this is a debug statement")
+        console.log("this is a debug statement") // COLORS HERE PROBABLY (i blame the lack of comments)
       } else {
         elem.classList.add(`z${prop}-${classnameify(data[prop])}`);
       }
@@ -578,7 +578,8 @@ function init([elements, metadata, , multiplayer]) {
     if (colourKey.type === 'range') {
       colourScales[prop] = chroma.scale(colourKey.colours).domain(colourKey.domain);
       css += `.show-${prop} .card {
-        background-color: var(--${prop});
+        linear-gradient(110deg, var(--${prop}) 50%, #feb47b 50%);
+        /*background-color: var(--${prop});*/
       }`;
       if (colourKey.default) {
         defaultCSS += `--${prop}:${colourKey.default};`;
