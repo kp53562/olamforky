@@ -579,7 +579,7 @@ function init([elements, metadata, , multiplayer]) {
       colourScales[prop] = chroma.scale(colourKey.colours).domain(colourKey.domain);
       alert(prop)
       css += `.show-${prop} .card {
-        linear-gradient(right, var(--${prop}) 50%, #feb47b 50%);
+        linear-gradient(var(--${prop}), #feb47b);
       }`;
       if (colourKey.default) {
         defaultCSS += `--${prop}:${colourKey.default};`;
