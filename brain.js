@@ -581,7 +581,7 @@ function init([elements, metadata, , multiplayer]) {
       //if i wasn't lazy i would do it the smart way... but too bad!
       css += `.show-${prop} .card {
         background-color: var(--${prop});
-      }`;
+      }`; //specific lastclicked thingies:
       css += `.show-${prop}-mass .card {
         background-image: linear-gradient(45deg, var(--${prop}) 50%, var(--mass) 50%);
       }`;
@@ -601,6 +601,15 @@ function init([elements, metadata, , multiplayer]) {
       Object.keys(colourKey.colours).forEach(val => {
         css += `.show-${prop} .z${prop}-${classnameify(val)} {
           background-color: ${colourKey.colours[val]};
+        }`;
+        css += `.show-${prop}-mass .z${prop}-${classnameify(val)} {
+          background-image: linear-gradient(45deg, var(--mass) 50%, ${colourKey.colours[val]} 50%);
+        }`;
+        css += `.show-${prop}-melting .z${prop}-${classnameify(val)} {
+          background-image: linear-gradient(45deg, var(--melting) 50%, ${colourKey.colours[val]} 50%);
+        }`;
+        css += `.show-${prop}-ie .z${prop}-${classnameify(val)} {
+          background-image: linear-gradient(45deg, var(--ie) 50%, ${colourKey.colours[val]} 50%);
         }`;
       });
     }
@@ -1014,7 +1023,7 @@ function init([elements, metadata, , multiplayer]) {
   showBar.addEventListener('click', e => {
     if (e.target.dataset.prop) { // SHOW BUTTON CLICK FUNCTION HERE
       cardsWrapper.className = 'show-' + e.target.dataset.prop;
-      if (lastClickedThingery == "-melting" || lastClickedThingery == "-ie" || lastClickedThingery == "-mass"){
+      if (e.target.dataset.prop != "state" && (lastClickedThingery == "-melting" || lastClickedThingery == "-ie" || lastClickedThingery == "-mass")){
           cardsWrapper.className += lastClickedThingery;
       }
       lastClickedThingery = '-'+e.target.dataset.prop
